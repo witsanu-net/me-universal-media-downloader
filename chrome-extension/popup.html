@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal Media Detector</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-left">
+        <div class="title-row">
+          <h1>Media Detector</h1>
+          <span id="app-status" class="status-pill offline">App Offline</span>
+        </div>
+        <p id="status-text" class="subtitle">Scanning active tab...</p>
+      </div>
+      <div class="header-actions">
+        <button id="send-all-btn" class="btn-primary" title="Send all URLs to Batch Mode">Send All</button>
+        <button id="copy-all-btn" class="btn-secondary" title="Copy all URLs">Copy All</button>
+        <button id="clear-btn" class="btn-ghost" title="Clear list">Clear</button>
+      </div>
+    </header>
+
+    <section class="options-bar">
+      <div class="option-group">
+        <label for="format-select">Format</label>
+        <select id="format-select">
+          <option value="mp4" selected>MP4 (Video)</option>
+          <option value="mkv">MKV (Video)</option>
+          <option value="webm">WEBM (Video)</option>
+          <option value="mp3">MP3 (Audio)</option>
+        </select>
+      </div>
+      <div class="option-group">
+        <label for="resolution-select">Max Resolution</label>
+        <select id="resolution-select">
+          <option value="" selected>Best Available</option>
+          <option value="2160">4K (2160p)</option>
+          <option value="1440">2K (1440p)</option>
+          <option value="1080">Full HD (1080p)</option>
+          <option value="720">HD (720p)</option>
+          <option value="480">SD (480p)</option>
+          <option value="360">Low (360p)</option>
+        </select>
+      </div>
+    </section>
+
+    <main id="media-list" class="media-list">
+      <div class="empty-state">No downloadable videos detected yet. Play a video on the page to capture it.</div>
+    </main>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
