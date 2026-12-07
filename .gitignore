@@ -3,7 +3,6 @@ __pycache__/
 *.pyc
 build/
 dist/
-LoadFreeHub_Release/
 *.spec
 history.json
 downloads/

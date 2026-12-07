@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คู่มือการใช้งาน Universal Media Downloader</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green-soft: #dcfce7;
+      --green: #15803d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 32px 16px;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .hero h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+    .hero p { color: var(--muted); font-size: 15px; }
+    .badge {
+      display: inline-block;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+    }
+    h2 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 15px; font-weight: 700; margin: 14px 0 6px; color: var(--blue); }
+    ul, ol { padding-left: 20px; margin-bottom: 10px; }
+    li { margin-bottom: 6px; font-size: 14px; }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+    }
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 13px;
+      margin: 8px 0 12px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .feature-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .feature-box strong { display: block; margin-bottom: 4px; font-size: 14px; }
+    .feature-box span { font-size: 13px; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: var(--bg); font-weight: 700; }
+    .pill-done {
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <span class="badge">Light Mode • Modular Architecture</span>
+      <h1>คู่มือการใช้งาน Universal Media Downloader</h1>
+      <p>ระบบดาวน์โหลดวิดีโอและสื่ออัจฉริยะ ทำงานร่วมกันระหว่าง Desktop App (Python) และ Google Chrome Extension</p>
+    </section>
+
+    <section class="card">
+      <h2>1. การเริ่มต้นใช้งาน</h2>
+      <h3>1.1 เปิดโปรแกรม Desktop App</h3>
+      <pre>.\.venv\Scripts\python.exe app.py</pre>
+      <h3>1.2 ติดตั้ง Chrome Extension (Universal Media Detector)</h3>
+      <ol>
+        <li>เปิด Google Chrome แล้วไปที่ <code>chrome://extensions/</code></li>
+        <li>เปิดสวิตช์ <strong>Developer mode</strong> (มุมขวาบน)</li>
+        <li>กด <strong>Load unpacked</strong> และเลือกโฟลเดอร์ <code>chrome-extension/</code></li>
+        <li>ปักหมุด (Pin) ไอคอน Extension ไว้ที่แถบด้านบนเพื่อความสะดวก</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>2. ความสามารถหลักของ Desktop App</h2>
+      <div class="grid-2">
+        <div class="feature-box">
+          <strong>Single &amp; Batch (Multi-URL)</strong>
+          <span>วางลิงก์เดียวหรือวางหลายลิงก์ต่อกันในโหมด Batch ระบบจะแยก sub-URL และตัดตัวซ้ำให้อัตโนมัติ</span>
+        </div>
+        <div class="feature-box">
+          <strong>Format &amp; Resolution</strong>
+          <span>เลือก MP4, MKV, WEBM หรือ MP3 พร้อมความละเอียดสูงสุดถึง 4K (2160p)</span>
+        </div>
+        <div class="feature-box">
+          <strong>Auto-Organize &amp; Rename</strong>
+          <span>แยกโฟลเดอร์ Music / Videos อัตโนมัติ และแก้ไขชื่อไฟล์แบบ Inline ในหน้าหลักได้ทันที</span>
+        </div>
+        <div class="feature-box">
+          <strong>Clipboard Watcher &amp; Queue</strong>
+          <span>ตรวจจับลิงก์จากการ Copy (Ctrl+C) อัตโนมัติ และต่อคิวดาวน์โหลดได้ต่อเนื่อง</span>
+        </div>
+        <div class="feature-box">
+          <strong>Trim &amp; Speed Limit</strong>
+          <span>ตัดช่วงเวลาเฉพาะที่ต้องการ (Start–End) และจำกัดความเร็วอินเทอร์เน็ตได้</span>
+        </div>
+        <div class="feature-box">
+          <strong>Safe Delete &amp; Temp Cleanup</strong>
+          <span>ลบไฟล์ลง Windows Recycle Bin อย่างปลอดภัย และเคลียร์ไฟล์ค้างอัตโนมัติเมื่อกด Cancel</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. การใช้งาน Chrome Extension</h2>
+      <ul>
+        <li>เปิดหน้าเว็บและเล่นวิดีโอ ไอคอน Extension จะแสดงจำนวนสื่อที่ตรวจจับได้</li>
+        <li>คลิกไอคอนเพื่อดู <strong>ชื่อเรื่อง, ประเภทไฟล์, ความละเอียด HLS และขนาดไฟล์</strong></li>
+        <li>เลือก <strong>Format</strong> และ <strong>Max Resolution</strong> (ค่าเริ่มต้น: MP4 / Best Available)</li>
+        <li>กด <strong>Download</strong> เพื่อโหลดผ่าน Chrome หรือ <strong>Send to App</strong> / <strong>Send All</strong> เพื่อส่งเข้าโปรแกรม Python</li>
+        <li>เมื่อดำเนินการแล้ว การ์ดจะแสดงสถานะ <span class="pill-done">Downloaded</span> หรือ <span class="pill-done">Sent to App</span></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4. รหัสข้อผิดพลาด (Error Codes)</h2>
+      <table>
+        <thead>
+          <tr><th>รหัส</th><th>ความหมาย</th><th>การจัดการ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>E001</code></td><td>Invalid URL</td><td>ตรวจสอบรูปแบบลิงก์ (http/https)</td></tr>
+          <tr><td><code>E002</code></td><td>Unsupported URL</td><td>ลิงก์หรือเว็บไซต์นี้ไม่รองรับ</td></tr>
+          <tr><td><code>E004</code></td><td>Access Denied</td><td>ไม่มีสิทธิ์เข้าถึง หรือถูกบล็อก (รวมถึง Private IP)</td></tr>
+          <tr><td><code>E005</code></td><td>Network Timeout</td><td>ระบบจะ Retry ให้อัตโนมัติ</td></tr>
+          <tr><td><code>E006</code></td><td>Rate Limited</td><td>ระบบจะหน่วงเวลาแล้ว Retry ให้อัตโนมัติ</td></tr>
+          <tr><td><code>E007</code></td><td>Content Not Found</td><td>ไม่พบไฟล์หรือเนื้อหาปลายทาง</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>
+
